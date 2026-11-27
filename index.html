@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f0">
+    <meta name="description" content="Convert currencies with daily reference exchange rates.">
+    <title>Crossrate — Currency Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Sora:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="wordmark" href="./" aria-label="Crossrate home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>
+                </span>
+                crossrate<span class="wordmark-dot">.</span>
+            </a>
+            <span class="rate-tag"><span class="status-dot" aria-hidden="true"></span> Daily rates</span>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="intro" aria-labelledby="pageTitle">
+            <div class="intro-copy">
+                <p class="eyebrow">FOREIGN EXCHANGE TOOL</p>
+                <h1 id="pageTitle">Currency<br>converter<span>.</span></h1>
+                <p class="intro-description">Convert between currencies using daily reference rates.</p>
+            </div>
+            <svg class="globe" viewBox="0 0 438 242" aria-hidden="true" fill="none">
+                <defs>
+                    <pattern id="globe-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#cbd6c7"/></pattern>
+                    <radialGradient id="globe-fade"><stop offset="38%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient>
+                    <mask id="dot-fade"><rect width="438" height="242" fill="url(#globe-fade)"/></mask>
+                </defs>
+                <rect width="438" height="242" fill="url(#globe-dots)" mask="url(#dot-fade)"/>
+                <circle cx="231" cy="117" r="91" fill="#eaf0e3" stroke="#8eaa8e"/>
+                <g stroke="#a1b9a0">
+                    <ellipse cx="231" cy="117" rx="65" ry="91"/>
+                    <ellipse cx="231" cy="117" rx="32" ry="91"/>
+                    <ellipse cx="231" cy="117" rx="91" ry="58"/>
+                    <ellipse cx="231" cy="117" rx="91" ry="27"/>
+                    <path d="M140 117h182M231 26v182"/>
+                </g>
+                <ellipse cx="231" cy="117" rx="161" ry="43" transform="rotate(-19 231 117)" stroke="#9ab29a" stroke-dasharray="3 5"/>
+                <path d="M374 47c9 2 14 5 15 10 8 22-57 66-144 96S81 190 73 168c-2-5 1-11 6-17" stroke="#38724c" stroke-width="1.4"/>
+                <circle cx="157" cy="176" r="5" fill="#c8e878" stroke="#38724c"/>
+                <circle cx="325" cy="115" r="5" fill="#c8e878" stroke="#38724c"/>
+                <circle cx="372" cy="47" r="3" fill="#38724c"/>
+                <g stroke="#79977a" stroke-linecap="round"><path d="M94 75h14m-7-7v14M352 182h12m-6-6v12M129 47h7m-3.5-3.5v7"/></g>
+            </svg>
+        </section>
+
+        <form id="converter" class="converter" novalidate>
+            <div class="form-fields">
+                <div class="field amount-field">
+                    <label for="amount">Amount</label>
+                    <div class="amount-wrap">
+                        <input type="number" id="amount" min="0" step="any" inputmode="decimal" value="100" required aria-describedby="amountError">
+                        <span id="amountCurrency" aria-hidden="true">USD</span>
+                    </div>
+                    <p id="amountError" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field from-field">
+                    <label for="fromCurrency">From</label>
+                    <div class="select-wrap">
+                        <select id="fromCurrency" disabled><option value="USD">USD — US Dollar</option></select>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+                    </div>
+                </div>
+                <button class="swap-button" id="swapCurrencies" type="button" aria-label="Swap currencies" title="Swap currencies" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>
+                </button>
+                <div class="field to-field">
+                    <label for="toCurrency">To</label>
+                    <div class="select-wrap">
+                        <select id="toCurrency" disabled><option value="EUR">EUR — Euro</option></select>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="form-footer">
+                <p class="rate-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.5v4m0-7v.25"/></svg> Your bank or card provider may use a different rate.</p>
+                <button class="convert-button" id="convertButton" type="submit" disabled>
+                    <span id="convertLabel">Convert currency</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                </button>
+            </div>
+        </form>
+
+        <section class="result-card" aria-labelledby="resultTitle">
+            <div class="result-main">
+                <h2 id="resultTitle" class="eyebrow">Conversion result</h2>
+                <div class="quote" role="status" aria-atomic="true">
+                    <p id="resultMessage" class="result-message">Loading exchange rates…</p>
+                    <p id="resultSource" class="result-source" hidden></p>
+                    <p id="resultAmount" class="result-amount" hidden></p>
+                </div>
+            </div>
+            <div id="resultDetails" class="result-details" hidden>
+                <p class="eyebrow">Exchange rate</p>
+                <p id="resultRate" class="result-rate"></p>
+                <p id="rateUpdated" class="rate-updated"></p>
+            </div>
+            <noscript><p class="result-message">Enable JavaScript to convert currencies.</p></noscript>
+        </section>
+
+        <footer class="site-footer">
+            <span>Crossrate <span class="footer-divider" aria-hidden="true">/</span> Currency converter</span>
+        </footer>
+    </main>
+</body>
+</html>
